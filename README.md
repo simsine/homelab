@@ -39,37 +39,27 @@ The following technical diagram illustrates the top level structure and can be e
 
 ![Technical diagram](./homelab.drawio.png)
 
+## Requirements
+
+- [just](https://github.com/casey/just)
+- [Ansible](https://docs.ansible.com/projects/ansible/latest/index.html)
+- [Ansible-lint](https://docs.ansible.com/projects/lint/)
+- [tailscale](https://tailscale.com/)
+
 ## Ansible
 
 First write the vault key file locally
-
 
 ```bash
 nano ./ansible/.ansible_vault_key
 ```
 
-Then setup Ansible by installing the required dependencies using the following script
+Scripts are provided using the [just utility](https://github.com/casey/just) for performing tasks. Run `just --list` or `just --choose` to see available options.
+
+First of all you need to setup the project with it's required dependencies by running the following script:
 
 ```bash
-./setup_ansible.sh
-```
-
-To run Ansible configurations
-
-```bash
-./run_config.sh
-```
-
-To run Ansible host updates
-
-```bash
-./run_update.sh
-```
-
-To update the encrypted Ansible vault variables
-
-```bash
-./edit_vault.sh
+just setup
 ```
 
 ## Enable exit nodes in tailnet
