@@ -11,6 +11,9 @@ jobs:
     name: Test Ansible
     runs-on: ubuntu-latest
     steps:
+      - name: Setup just for script execution
+      - uses: extractions/setup-just@v4
+
       - name: Checkout the repository
         uses: actions/checkout@v7
 
@@ -18,7 +21,7 @@ jobs:
         run: pip install ansible-lint
 
       - name: Run Ansible setup
-        run: bash ./setup_ansible.sh
+        run: just setup
 
       - name: Lint all Ansible files
-        run: ansible-lint ./ansible
+        run: just lint

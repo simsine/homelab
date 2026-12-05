@@ -2,6 +2,10 @@
 setup:
 	ansible-galaxy install -r ./ansible/requirements.yml
 
+# Run linting on Ansible structure
+lint:
+	ansible-lint ./ansible
+
 # Edit the Ansible vault containing encrypted variables
 vault:
 	ansible-vault edit ./ansible/group_vars/all/vault.yml --vault-password-file ./ansible/.ansible_vault_key
