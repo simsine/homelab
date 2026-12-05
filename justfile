@@ -15,9 +15,9 @@ update:
 	cd ./ansible && ansible-playbook update_hosts.yml \
 		--vault-password-file .ansible_vault_key
 
-# Run the Ansible configuration playbook
 default_target := "homelab_config.yml"
 local_testing_target := "local_config.yml"
+# Run the Ansible configuration playbook
 [arg('target', pattern="default|test")]
 config target="default":
 	if ! tailscale status > /dev/null; then echo "Started Tailscale" && tailscale up; fi
