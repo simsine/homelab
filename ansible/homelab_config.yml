@@ -7,7 +7,7 @@
       vars:
         agent_public_key: "{{ beszel_agent_public_key }}"
         agent_token: "{{ beszel_agent_token }}"
-        agent_hub_url: "{{ beszel_agent_hub_url }}"
+        agent_hub_url: "{{ beszel_hub_url }}"
         agent_user_groups:
           - "systemd-journal"
   become: true
@@ -24,19 +24,13 @@
     - copyparty
     - kuma
     - role: community.beszel.hub
+      vars:
+        hub_app_url: "{{ beszel_hub_url  }}"
 
-# ? Disabled while offline
-
-# - name: Adventure config
-#   become: true
-#   hosts:
-#     - adventure
-#   roles:
-#     - common
-
-# - name: Wheatley config
-#   become: true
-#   hosts:
-#     - wheatley
-#   roles:
-#     - common
+- name: Wheatley config
+  become: true
+  hosts:
+    - wheatley
+  roles:
+    - common
+    # - jellyfin

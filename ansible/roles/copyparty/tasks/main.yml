@@ -30,7 +30,7 @@
   ansible.builtin.template:
     src: templates/copyparty.conf
     dest: /etc/copyparty
-    mode: "0644"
+    mode: "0600"
   notify: Restart Copyparty
   become: true
 

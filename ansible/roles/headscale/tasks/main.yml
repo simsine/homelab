@@ -51,7 +51,7 @@
     url: "https://github.com/juanfont/headscale/releases/download/v{{ headscale_version }}/headscale_{{ headscale_version }}_linux_amd64.deb"
     dest: /tmp/headscale.deb
     checksum: "sha256:{{ headscale_checksums[headscale_release_name] }}"
-    mode: "0644"
+    mode: "u=rw,g=r,o="
     force: true
   become: true
   changed_when: true
@@ -70,7 +70,8 @@
   ansible.builtin.template:
     src: templates/config.yaml
     dest: /etc/headscale
-    mode: "0644"
+    mode: "u=rw,g=r,o="
+    owner: "headscale"
     validate: /usr/bin/headscale configtest -c %s
   become: true
   notify: Restart Headscale
@@ -79,7 +80,8 @@
   ansible.builtin.template:
     src: templates/acl.json
     dest: /etc/headscale
-    mode: "0644"
+    owner: "headscale"
+    mode: "u=rw,g=r,o="
   become: true
   notify: Restart Headscale
 
