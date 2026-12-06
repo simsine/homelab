@@ -8,7 +8,8 @@ lint:
 
 # Edit the Ansible vault containing encrypted variables
 vault:
-	ansible-vault edit ./ansible/group_vars/all/vault.yml --vault-password-file ./ansible/.ansible_vault_key
+	ansible-vault edit ./ansible/group_vars/all/vault.yml \
+		--vault-password-file ./ansible/.ansible_vault_key
 
 # Run the Ansible host update playbook
 update:
@@ -28,5 +29,6 @@ config target="default":
 
 	tailscale switch headscale.simsine.no
 
-	cd ./ansible && ansible-playbook {{ if target == "default" { default_target } else { local_testing_target } }} \
+	cd ./ansible \
+	&& ansible-playbook {{ if target == "default" { default_target } else { local_testing_target } }} \
 		--vault-password-file .ansible_vault_key

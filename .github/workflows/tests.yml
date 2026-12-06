@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Setup just for script execution
-      - uses: extractions/setup-just@v4
+        uses: extractions/setup-just@v4
 
       - name: Checkout the repository
         uses: actions/checkout@v7
