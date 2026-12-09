@@ -18,7 +18,8 @@ update:
 	tailscale switch headscale.simsine.no
 
 	cd ./ansible && ansible-playbook update_hosts.yml \
-		--vault-password-file .ansible_vault_key
+		--vault-password-file .ansible_vault_key \
+		--verbose
 
 default_target := "homelab_config.yml"
 local_testing_target := "local_config.yml"
