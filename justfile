@@ -13,20 +13,21 @@ vault:
 
 # Run the Ansible host update playbook
 update:
-	if ! tailscale status > /dev/null; then echo "Started Tailscale" && tailscale up; fi
+	if ! tailscale status > /dev/null; then tailscale up && echo "Started Tailscale"; fi
 
 	tailscale switch headscale.simsine.no
 
-	cd ./ansible && ansible-playbook update_hosts.yml \
+	cd ./ansible \
+	&& ansible-playbook update_hosts.yml \
 		--vault-password-file .ansible_vault_key \
 		--verbose
 
 default_target := "homelab_config.yml"
 local_testing_target := "local_config.yml"
-# Run the Ansible configuration playbook
+# Run the Ansible configuration playbook, add <test> to target local testing playbook if available
 [arg('target', pattern="default|test")]
 config target="default":
-	if ! tailscale status > /dev/null; then echo "Started Tailscale" && tailscale up; fi
+	if ! tailscale status > /dev/null; then tailscale up && echo "Started Tailscale"; fi
 
 	tailscale switch headscale.simsine.no
 
