@@ -1,0 +1,44 @@
+---
+- name: Check login to ghcr.io
+  containers.podman.podman_login_info:
+    registry: ghcr.io
+  register: yamtrack_ghcr_login
+  become: true
+
+- name: Login to ghcr
+  containers.podman.podman_login:
+    registry: ghcr.io
+    username: "{{ default_username }}"
+    password: "{{ ghcr_access_token }}"
+  when: not yamtrack_ghcr_login.login.logged_in
+  become: true
+
+- name: Write Yamtrack container file
+  ansible.builtin.template:
+    src: templates/yamtrack.container
+    dest: /etc/containers/systemd
+    mode: "u=rwx,g=rx,o="
+  notify:
+    - Reload yamtrack
+  become: true
+
+- name: Write Yamtrack redis container file
+  ansible.builtin.template:
+    src: templates/yamtrack-redis.container
+    dest: /etc/containers/systemd
+    mode: "u=rwx,g=rx,o="
+  become: true
+
+- name: Write Yamtrack redis volume file
+  ansible.builtin.template:
+    src: templates/yamtrack-redis.volume
+    dest: /etc/containers/systemd
+    mode: "u=rwx,g=rx,o="
+  become: true
+
+- name: Write Yamtrack network file
+  ansible.builtin.template:
+    src: templates/yamtrack.network
+    dest: /etc/containers/systemd
+    mode: "u=rwx,g=rx,o="
+  become: true

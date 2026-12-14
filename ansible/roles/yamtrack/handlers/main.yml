@@ -1,0 +1,7 @@
+---
+- name: Reload yamtrack
+  ansible.builtin.systemd_service:
+    name: yamtrack
+    daemon_reload: true
+    state: restarted
+  become: true
