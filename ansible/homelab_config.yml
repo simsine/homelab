@@ -17,6 +17,7 @@
   hosts:
     - glados
   roles:
+    - pocket_id
     - kanidm
     - headscale
     - nginx
@@ -25,7 +26,7 @@
     - kuma
     - role: community.beszel.hub
       vars:
-        hub_app_url: "{{ beszel_hub_url  }}"
+        hub_app_url: "{{ beszel_hub_url }}"
 
 - name: Wheatley config
   become: true

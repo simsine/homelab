@@ -1,3 +1,4 @@
+---
 - name: Create kuma data dir
   ansible.builtin.file:
     path: /var/lib/kuma

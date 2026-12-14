@@ -1,0 +1,30 @@
+# Based on https://pocket-id.org/docs/setup/installation#podman-quadlet with modifications
+[Unit]
+Description=Pocket ID
+
+[Container]
+Image=docker.io/pocketid/pocket-id:v{{ pocket_id_version}}
+ContainerName=pocket-id
+
+PublishPort=1411:1411
+
+Volume=pocket-id-data:/app/data:Z
+Volume=/var/cache/pocket-id:/app/cache:Z
+
+Environment=APP_URL={{ pocket_id_app_url }}
+Environment=ENCRYPTION_KEY={{ pocket_id_encryption_key }}
+Environment=TRUST_PROXY={{ pocket_id_trusted_proxy }}
+
+HealthCmd=CMD /app/pocket-id healthcheck
+HealthInterval=1m30s
+HealthTimeout=5s
+HealthRetries=2
+HealthStartPeriod=10s
+
+[Service]
+Restart=always
+StateDirectory=pocket-id
+CacheDirectory=pocket-id
+
+[Install]
+WantedBy=multi-user.target
