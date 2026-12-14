@@ -1,0 +1,19 @@
+- name: Write Pocket ID container file
+  ansible.builtin.template:
+    src: templates/pocket-id.container
+    dest: /etc/containers/systemd
+    mode: "u=rwx,g=rx,o="
+  notify:
+    - Reload pocket-id
+  become: true
+
+- name: Create Pocket ID app data dir
+  ansible.builtin.file:
+    path: /var/lib/pocket-id/appdata
+    state: directory
+    mode: "u=rw,g=r,o="
+    owner: "65532"
+    group: "65532"
+  notify:
+    - Reload pocket-id
+  become: true

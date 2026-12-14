@@ -1,0 +1,7 @@
+---
+- name: Reload pocket-id
+  ansible.builtin.systemd_service:
+    name: pocket-id
+    daemon_reload: true
+    state: reloaded
+  become: true
