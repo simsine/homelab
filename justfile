@@ -33,4 +33,5 @@ config target="default":
 
 	cd ./ansible \
 	&& ansible-playbook {{ if target == "default" { default_target } else { local_testing_target } }} \
-		--vault-password-file .ansible_vault_key
+		--vault-password-file .ansible_vault_key \
+		{{ if target == "test" { "--verbose" } else { "" } }}
