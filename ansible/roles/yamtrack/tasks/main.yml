@@ -22,6 +22,15 @@
     - Reload yamtrack
   become: true
 
+- name: Write Yamtrack env file
+  ansible.builtin.template:
+    src: templates/yamtrack.env
+    dest: /etc/containers/systemd
+    mode: "u=rw,g=r,o="
+  notify:
+    - Reload yamtrack
+  become: true
+
 - name: Write Yamtrack redis container file
   ansible.builtin.template:
     src: templates/yamtrack-redis.container

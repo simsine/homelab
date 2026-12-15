@@ -10,7 +10,7 @@
   ansible.builtin.template:
     src: templates/kuma.container
     dest: /etc/containers/systemd
-    mode: "0644"
+    mode: "u=rwx,g=rx,o="
   notify:
     - Reload systemd
     - Restart kuma
