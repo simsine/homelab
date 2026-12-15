@@ -1,0 +1,4 @@
+[Unit]
+Description=Network for the Yamtrack application
+
+[Network]

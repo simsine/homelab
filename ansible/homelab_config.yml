@@ -9,7 +9,7 @@
         agent_token: "{{ beszel_agent_token }}"
         agent_hub_url: "{{ beszel_hub_url }}"
         agent_user_groups:
-          - "systemd-journal"
+          - "systemd-journal" # For access to journald logs in GUI
   become: true
 
 - name: Glados config
@@ -18,12 +18,13 @@
     - glados
   roles:
     - pocket_id
-    - kanidm
+    # - kanidm
     - headscale
     - nginx
     - yatzy
     - copyparty
     - kuma
+    - yamtrack
     - role: community.beszel.hub
       vars:
         hub_app_url: "{{ beszel_hub_url }}"

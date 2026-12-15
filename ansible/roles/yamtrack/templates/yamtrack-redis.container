@@ -1,0 +1,15 @@
+[Unit]
+Description=Yamtrack Redis
+
+[Container]
+Image=docker.io/redis:8-alpine
+ContainerName=yamtrack-redis
+Volume=yamtrack-redis.volume:/data
+
+Network=yamtrack.network
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

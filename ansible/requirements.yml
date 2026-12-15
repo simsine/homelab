@@ -4,6 +4,8 @@ collections:
     version: "2.2.2"
   - name: community.beszel
     version: "3.0.0"
+  - name: containers.podman
+    version: "1.21.2"
 roles:
   - name: nginxinc.nginx
     version: "0.26.0"

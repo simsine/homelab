@@ -1,0 +1,25 @@
+[Unit]
+Description=Yamtrack
+
+After=yamtrack-redis.container
+Requires=yamtrack-redis.container
+
+[Container]
+ContainerName=yamtrack
+Image=ghcr.io/fuzzygrim/yamtrack:{{ yamtrack_version }}
+
+PublishPort=8000:8000
+
+EnvironmentFile=./yamtrack.env
+
+Volume=/var/lib/yamtrack:/yamtrack/db
+
+Network=yamtrack.network
+
+[Service]
+Restart=always
+
+StateDirectory=yamtrack
+
+[Install]
+WantedBy=multi-user.target
