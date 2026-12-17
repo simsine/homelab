@@ -72,7 +72,7 @@
     dest: /etc/headscale
     mode: "u=rw,g=r,o="
     owner: "headscale"
-    validate: /usr/bin/headscale configtest -c %s
+    validate: "/usr/bin/headscale check config %s"
   become: true
   notify: Restart Headscale
 
@@ -82,6 +82,7 @@
     dest: /etc/headscale
     owner: "headscale"
     mode: "u=rw,g=r,o="
+    validate: "/usr/bin/headscale check policy %s"
   become: true
   notify: Restart Headscale
 
