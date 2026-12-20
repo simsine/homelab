@@ -1,5 +1,5 @@
 [Container]
-Image=docker.io/copyparty/ac:{{ copyparty_version }}
+Image={{ copyparty.image }}
 ContainerName=copyparty
 
 # Uncomment to enable auto-updates

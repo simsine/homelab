@@ -42,4 +42,5 @@
   notify:
     - Reload Systemd
     - Restart Copyparty
+    - Prune podman images
   become: true

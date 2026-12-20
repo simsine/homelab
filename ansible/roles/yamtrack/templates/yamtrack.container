@@ -1,12 +1,12 @@
 [Unit]
-Description=Yamtrack
+Description=Yamtrack service
 
 After=yamtrack-redis.container
 Requires=yamtrack-redis.container
 
 [Container]
 ContainerName=yamtrack
-Image=ghcr.io/fuzzygrim/yamtrack:{{ yamtrack_version }}
+Image={{ yamtrack.image }}
 
 PublishPort=8000:8000
 

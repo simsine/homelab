@@ -5,6 +5,7 @@
     mode: "u=rwx,g=rx,o="
   notify:
     - Reload pocket-id
+    - Prune podman images
   become: true
 
 - name: Create Pocket ID app data dir

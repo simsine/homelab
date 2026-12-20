@@ -20,6 +20,7 @@
     mode: "u=rwx,g=rx,o="
   notify:
     - Reload yamtrack
+    - Prune podman images
   become: true
 
 - name: Write Yamtrack env file

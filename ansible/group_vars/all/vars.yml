@@ -1,7 +1,17 @@
 ---
 headscale_version: "0.29.8"
-copyparty_version: "1.20.29"
 kanidm_version: "1.12.2"
-kuma_version: "2.5.6"
-pocket_id_version: "3.2.0"
-yamtrack_version: "0.26.3"
+
+kuma:
+  image: "ghcr.io/louislam/uptime-kuma:2.5.13@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e"
+
+yamtrack:
+  image: "ghcr.io/fuzzygrim/yamtrack:0.26.3@sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75"
+  redis:
+    image: "docker.io/redis:8-alpine"
+
+pocket_id:
+  image: "ghcr.io/pocket-id/pocket-id:v3.2.0@sha256:991ce5abd0f42214ae9f1d988860bcf86e3bdfec0abd9c6236fcba8e3719cba1"
+
+copyparty:
+  image: "ghcr.io/9001/copyparty-ac:1.20.29@sha256:f1ca6cdf8455e579b3aa593067741d5a8dbfa5af27bafc5c2796a31afb8258ed"

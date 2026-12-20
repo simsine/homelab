@@ -2,7 +2,7 @@
 Description=Yamtrack Redis
 
 [Container]
-Image=docker.io/redis:8-alpine
+Image={{ yamtrack.redis.image }}
 ContainerName=yamtrack-redis
 Volume=yamtrack-redis.volume:/data
 
