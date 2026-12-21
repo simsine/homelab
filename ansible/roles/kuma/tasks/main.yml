@@ -14,4 +14,5 @@
   notify:
     - Reload systemd
     - Restart kuma
+    - Prune podman images
   become: true

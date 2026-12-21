@@ -12,7 +12,7 @@ vault:
 		--vault-password-file ./ansible/.ansible_vault_key
 
 # Run the Ansible host update playbook
-update:
+upgrade:
 	if ! tailscale status > /dev/null; then tailscale up && echo "Started Tailscale"; fi
 
 	tailscale switch headscale.simsine.no

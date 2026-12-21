@@ -3,7 +3,7 @@
 Description=Pocket ID
 
 [Container]
-Image=docker.io/pocketid/pocket-id:v{{ pocket_id_version}}
+Image={{ pocket_id.image }}
 ContainerName=pocket-id
 
 PublishPort=1411:1411
