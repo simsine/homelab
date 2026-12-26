@@ -1,6 +1,12 @@
 - name: Install nginx
   ansible.builtin.include_role:
     name: nginxinc.nginx
+  vars:
+    nginx_type: opensource
+    nginx_setup: install
+    nginx_manage_repo: true
+    nginx_install_from: nginx_repository
+    nginx_branch: mainline
 
 - name: Install required nginx packages
   ansible.builtin.apt:

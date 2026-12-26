@@ -13,7 +13,7 @@
     path: /var/lib/pocket-id/appdata
     state: directory
     mode: "u=rw,g=r,o="
-    owner: "65532"
+    owner: "65532" # Pocket id internal container UID & GUID
     group: "65532"
   notify:
     - Reload pocket-id
