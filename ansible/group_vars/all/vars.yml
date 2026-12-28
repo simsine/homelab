@@ -6,7 +6,7 @@ kuma:
   image: "ghcr.io/louislam/uptime-kuma:2.5.13@sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e"
 
 yamtrack:
-  image: "ghcr.io/fuzzygrim/yamtrack:0.27.3@sha256:c45b8057eee7f924871edb67463ceab012707a666516be32c5f5ec043ccf19f6"
+  image: "ghcr.io/fuzzygrim/yamtrack:0.27.0@sha256:c45b8057eee7f924871edb67463ceab012707a666516be32c5f5ec043ccf19f6"
   redis:
     image: "docker.io/redis:8-alpine"
 
