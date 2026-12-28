@@ -8,6 +8,7 @@ jobs:
   run_tests:
     name: Run tests
     uses: ./.github/workflows/tests.yml
+
   deploy_config:
     name: Deploy configuration
     runs-on: ubuntu-latest
@@ -19,9 +20,10 @@ jobs:
       - name: Connect to tailnet
         uses: tailscale/github-action@v4
         with:
-          statedir: /tmp/tailscale-state/
-          args: --login-server ${{ secrets.TS_LOGIN_SERVER}}
-          authkey: ${{ secrets.TS_PREAUTH_KEY}}
+          args: >
+            --hostname=github-runner-${{ github.run_id }}
+            --login-server=${{ secrets.TS_LOGIN_SERVER }}
+            --authkey=${{ secrets.TS_PREAUTH_KEY }}
 
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
